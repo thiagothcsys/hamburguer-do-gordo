@@ -1,0 +1,13 @@
+# OPCIONAL — só para quem for usar a linha de comando (Wrangler).
+# Para publicar pelo painel (caminho do README), NÃO renomeie este arquivo:
+# o binding do banco é ligado no painel em Pages → Settings → Functions.
+# Se um dia usar Wrangler, copie para wrangler.toml e troque o database_id
+# pelo ID que aparece na página do banco D1 (não é senha).
+name = "hamburguer-do-gordo"
+pages_build_output_dir = "dist"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hamburguer-do-gordo"
+database_id = "COLE-O-ID-DO-BANCO-D1-AQUI"
