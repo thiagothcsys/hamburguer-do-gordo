@@ -131,42 +131,49 @@ INSERT OR IGNORE INTO store_settings (id) VALUES (1);
 
 -- ---------- seed: categorias ----------
 INSERT OR IGNORE INTO categories (id, name, image_url, sort) VALUES
-  ('cat-smash', 'Smash', '/cat-smash.svg', 1),
-  ('cat-smash2', 'Smash 2.0', '/cat-smash2.svg', 2),
-  ('cat-burger120', 'Hambúrguer 120g', '/cat-burger120.svg', 3),
-  ('cat-burger170', 'Hambúrguer 170g', '/cat-burger170.svg', 4),
-  ('cat-bebidas', 'Refrigerantes', '/cat-bebidas.svg', 5);
+  ('cat-smash', 'Smash', '/cat-smash.jpg', 1),
+  ('cat-smash2', 'Smash 2.0', '/cat-smash2.jpg', 2),
+  ('cat-burger120', 'Hambúrguer 120g', '/cat-burger120.jpg', 3),
+  ('cat-burger170', 'Hambúrguer 170g', '/cat-burger170.jpg', 4),
+  ('cat-bebidas', 'Refrigerantes', '/cat-bebidas.jpg', 5);
 
 -- ---------- seed: produtos (31) ----------
 INSERT OR IGNORE INTO products (id, category_id, name, description, price_cents, image_url, badge, sort) VALUES
-  ('p-smash', 'cat-smash', 'Smash', 'Pão, carne artesanal, queijo cheddar, cebola caramelizada e molho da casa', 1399, '/cat-smash.svg', 'QUERIDINHO', 1),
-  ('p-smash-bacon', 'cat-smash', 'Smash bacon', 'Pão, carne artesanal, bacon, queijo cheddar, cebola caramelizada e molho da casa', 1699, '/cat-smash.svg', 'MAIS SABOR', 2),
-  ('p-smash-calabresa', 'cat-smash', 'Smash calabresa', 'Pão, carne artesanal, calabresa, queijo cheddar, cebola caramelizada e molho da casa', 1599, '/cat-smash.svg', '', 3),
-  ('p-smash-salada', 'cat-smash', 'Smash salada', 'Pão, carne artesanal, queijo cheddar, salada, cebola caramelizada, ovo e molho da casa', 1499, '/cat-smash.svg', '', 4),
-  ('p-smash20', 'cat-smash2', 'Smash 2.0', 'Pão, 2 carnes artesanais, cheddar e cebola caramelizada', 1899, '/cat-smash2.svg', 'DOBRO DE SABOR', 1),
-  ('p-smash-bacon20', 'cat-smash2', 'Smash bacon 2.0', 'Pão, 2 carnes artesanais, bacon, cheddar e cebola caramelizada', 2099, '/cat-smash2.svg', '', 2),
-  ('p-smash20-calabresa', 'cat-smash2', 'Smash 2.0 calabresa', 'Pão, 2 carnes artesanais, cheddar, cebola caramelizada e calabresa', 1999, '/cat-smash2.svg', '', 3),
-  ('p-smash-salada20', 'cat-smash2', 'Smash salada 2.0', 'Pão, 2 carnes artesanais, cheddar, cebola caramelizada, salada e ovo', 1999, '/cat-smash2.svg', '', 4),
-  ('p-bart', 'cat-burger120', 'Bart Burguer', 'Hambúrguer artesanal 120g, acelga, cheddar, cebola caramelizada e molho da casa', 1699, '/cat-burger120.svg', '', 1),
-  ('p-lisa', 'cat-burger120', 'Lisa Burguer', 'Pão, hambúrguer artesanal 120g, acelga, cheddar, bacon, cebola caramelizada e molho da casa', 1899, '/cat-burger120.svg', '', 2),
-  ('p-maggie', 'cat-burger120', 'Maggie Burguer', 'Pão, hambúrguer artesanal 120g, acelga, cheddar, calabresa, cebola caramelizada e molho da casa', 1899, '/cat-burger120.svg', '', 3),
-  ('p-homer', 'cat-burger120', 'Homer Burguer', 'Pão, hambúrguer artesanal 120g, bacon, calabresa, acelga, tomate, ovo, cheddar, cebola caramelizada e molho da casa', 2599, '/cat-burger120.svg', 'O MAIOR', 4),
-  ('p-burguer170', 'cat-burger170', 'Burguer', 'Pão, 170g de carne artesanal, cebola caramelizada, cheddar e molho da casa', 1999, '/cat-burger170.svg', '', 1),
-  ('p-burguer-bacon170', 'cat-burger170', 'Burguer Bacon', 'Pão, 170g de carne artesanal, bacon, cebola caramelizada, cheddar e molho da casa', 2399, '/cat-burger170.svg', '', 2),
-  ('p-burguer-calabresa170', 'cat-burger170', 'Burguer Calabresa', 'Pão, 170g de carne artesanal, calabresa, cebola caramelizada, cheddar e molho da casa', 2299, '/cat-burger170.svg', '', 3),
-  ('p-doritos', 'cat-burger170', 'Doritos Burguer', 'Pão, 170g de carne artesanal, cebola caramelizada, cheddar, Doritos e molho da casa', 2199, '/cat-burger170.svg', 'CROCANTE', 4),
-  ('p-coca350', 'cat-bebidas', 'Coca-Cola 350ml', '', 700, '/cat-bebidas.svg', '', 1),
-  ('p-delvalle', 'cat-bebidas', 'Suco Del Valle Uva 450ml', '', 500, '/cat-bebidas.svg', '', 2),
-  ('p-sprite350', 'cat-bebidas', 'Sprite lata 350ml', '', 600, '/cat-bebidas.svg', '', 3),
-  ('p-fanta350', 'cat-bebidas', 'Fanta lata 350ml', '', 600, '/cat-bebidas.svg', '', 4),
-  ('p-coca1l', 'cat-bebidas', 'Coca-Cola 1 litro', '', 1200, '/cat-bebidas.svg', 'PRA GALERA', 5),
-  ('p-guarana350', 'cat-bebidas', 'Guaraná Antarctica 350ml', '', 600, '/cat-bebidas.svg', '', 6),
-  ('p-guarana1l', 'cat-bebidas', 'Guaraná 1L', '', 1200, '/cat-bebidas.svg', '', 7),
-  ('p-cocazero350', 'cat-bebidas', 'Coca-Cola 350ml Zero', '', 700, '/cat-bebidas.svg', '', 8),
-  ('p-cocazero1l', 'cat-bebidas', 'Coca-Cola Zero 1 litro', '', 1200, '/cat-bebidas.svg', '', 9),
-  ('p-spritefresh', 'cat-bebidas', 'Sprite Fresh 510ml', '', 700, '/cat-bebidas.svg', '', 10),
-  ('p-kapo', 'cat-bebidas', 'Suco Kapo Uva 200ml', '', 400, '/cat-bebidas.svg', '', 11),
-  ('p-agua', 'cat-bebidas', 'Água mineral 500ml', '', 300, '/cat-bebidas.svg', '', 12),
-  ('p-aguagas', 'cat-bebidas', 'Água com gás 500ml', '', 500, '/cat-bebidas.svg', '', 13),
-  ('p-schweppes', 'cat-bebidas', 'Schweppes Citrus 350ml', '', 700, '/cat-bebidas.svg', '', 14),
-  ('p-h2o', 'cat-bebidas', 'H2O Limoneto 500ml', '', 700, '/cat-bebidas.svg', '', 15);
+  ('p-smash', 'cat-smash', 'Smash', 'Pão, carne artesanal, queijo cheddar, cebola caramelizada e molho da casa', 1399, '/produtos/p-smash.jpg', 'QUERIDINHO', 1),
+  ('p-smash-bacon', 'cat-smash', 'Smash bacon', 'Pão, carne artesanal, bacon, queijo cheddar, cebola caramelizada e molho da casa', 1699, '/produtos/p-smash-bacon.jpg', 'MAIS SABOR', 2),
+  ('p-smash-calabresa', 'cat-smash', 'Smash calabresa', 'Pão, carne artesanal, calabresa, queijo cheddar, cebola caramelizada e molho da casa', 1599, '/produtos/p-smash-calabresa.jpg', '', 3),
+  ('p-smash-salada', 'cat-smash', 'Smash salada', 'Pão, carne artesanal, queijo cheddar, salada, cebola caramelizada, ovo e molho da casa', 1499, '/produtos/p-smash-salada.jpg', '', 4),
+  ('p-smash20', 'cat-smash2', 'Smash 2.0', 'Pão, 2 carnes artesanais, cheddar e cebola caramelizada', 1899, '/produtos/p-smash20.jpg', 'DOBRO DE SABOR', 1),
+  ('p-smash-bacon20', 'cat-smash2', 'Smash bacon 2.0', 'Pão, 2 carnes artesanais, bacon, cheddar e cebola caramelizada', 2099, '/produtos/p-smash-bacon20.jpg', '', 2),
+  ('p-smash20-calabresa', 'cat-smash2', 'Smash 2.0 calabresa', 'Pão, 2 carnes artesanais, cheddar, cebola caramelizada e calabresa', 1999, '/produtos/p-smash20-calabresa.jpg', '', 3),
+  ('p-smash-salada20', 'cat-smash2', 'Smash salada 2.0', 'Pão, 2 carnes artesanais, cheddar, cebola caramelizada, salada e ovo', 1999, '/produtos/p-smash-salada20.jpg', '', 4),
+  ('p-bart', 'cat-burger120', 'Bart Burguer', 'Hambúrguer artesanal 120g, acelga, cheddar, cebola caramelizada e molho da casa', 1699, '/produtos/p-bart.jpg', '', 1),
+  ('p-lisa', 'cat-burger120', 'Lisa Burguer', 'Pão, hambúrguer artesanal 120g, acelga, cheddar, bacon, cebola caramelizada e molho da casa', 1899, '/produtos/p-lisa.jpg', '', 2),
+  ('p-maggie', 'cat-burger120', 'Maggie Burguer', 'Pão, hambúrguer artesanal 120g, acelga, cheddar, calabresa, cebola caramelizada e molho da casa', 1899, '/produtos/p-maggie.jpg', '', 3),
+  ('p-homer', 'cat-burger120', 'Homer Burguer', 'Pão, hambúrguer artesanal 120g, bacon, calabresa, acelga, tomate, ovo, cheddar, cebola caramelizada e molho da casa', 2599, '/produtos/p-homer.jpg', 'O MAIOR', 4),
+  ('p-burguer170', 'cat-burger170', 'Burguer', 'Pão, 170g de carne artesanal, cebola caramelizada, cheddar e molho da casa', 1999, '/produtos/p-burguer170.jpg', '', 1),
+  ('p-burguer-bacon170', 'cat-burger170', 'Burguer Bacon', 'Pão, 170g de carne artesanal, bacon, cebola caramelizada, cheddar e molho da casa', 2399, '/produtos/p-burguer-bacon170.jpg', '', 2),
+  ('p-burguer-calabresa170', 'cat-burger170', 'Burguer Calabresa', 'Pão, 170g de carne artesanal, calabresa, cebola caramelizada, cheddar e molho da casa', 2299, '/produtos/p-burguer-calabresa170.jpg', '', 3),
+  ('p-doritos', 'cat-burger170', 'Doritos Burguer', 'Pão, 170g de carne artesanal, cebola caramelizada, cheddar, Doritos e molho da casa', 2199, '/produtos/p-doritos.jpg', 'CROCANTE', 4),
+  ('p-coca350', 'cat-bebidas', 'Coca-Cola 350ml', '', 700, '/produtos/p-coca350.jpg', '', 1),
+  ('p-delvalle', 'cat-bebidas', 'Suco Del Valle Uva 450ml', '', 500, '/produtos/p-delvalle.jpg', '', 2),
+  ('p-sprite350', 'cat-bebidas', 'Sprite lata 350ml', '', 600, '/produtos/p-sprite350.jpg', '', 3),
+  ('p-fanta350', 'cat-bebidas', 'Fanta lata 350ml', '', 600, '/produtos/p-fanta350.jpg', '', 4),
+  ('p-coca1l', 'cat-bebidas', 'Coca-Cola 1 litro', '', 1200, '/produtos/p-coca1l.jpg', 'PRA GALERA', 5),
+  ('p-guarana350', 'cat-bebidas', 'Guaraná Antarctica 350ml', '', 600, '/produtos/p-guarana350.jpg', '', 6),
+  ('p-guarana1l', 'cat-bebidas', 'Guaraná 1L', '', 1200, '/produtos/p-guarana1l.jpg', '', 7),
+  ('p-cocazero350', 'cat-bebidas', 'Coca-Cola 350ml Zero', '', 700, '/produtos/p-cocazero350.jpg', '', 8),
+  ('p-cocazero1l', 'cat-bebidas', 'Coca-Cola Zero 1 litro', '', 1200, '/produtos/p-cocazero1l.jpg', '', 9),
+  ('p-spritefresh', 'cat-bebidas', 'Sprite Fresh 510ml', '', 700, '/produtos/p-spritefresh.jpg', '', 10),
+  ('p-kapo', 'cat-bebidas', 'Suco Kapo Uva 200ml', '', 400, '/produtos/p-kapo.jpg', '', 11),
+  ('p-agua', 'cat-bebidas', 'Água mineral 500ml', '', 300, '/produtos/p-agua.jpg', '', 12),
+  ('p-aguagas', 'cat-bebidas', 'Água com gás 500ml', '', 500, '/produtos/p-aguagas.jpg', '', 13),
+  ('p-schweppes', 'cat-bebidas', 'Schweppes Citrus 350ml', '', 700, '/produtos/p-schweppes.jpg', '', 14),
+  ('p-h2o', 'cat-bebidas', 'H2O Limoneto 500ml', '', 700, '/produtos/p-h2o.jpg', '', 15);
+
+-- Migração das fotos: troca só os placeholders antigos /cat-*.svg pelas
+-- fotos reais; foto customizada do admin não é sobrescrita. Idempotente.
+UPDATE products SET image_url = '/produtos/' || id || '.jpg'
+ WHERE image_url LIKE '/cat-%.svg' AND id IN ('p-smash', 'p-smash-bacon', 'p-smash-calabresa', 'p-smash-salada', 'p-smash20', 'p-smash-bacon20', 'p-smash20-calabresa', 'p-smash-salada20', 'p-bart', 'p-lisa', 'p-maggie', 'p-homer', 'p-burguer170', 'p-burguer-bacon170', 'p-burguer-calabresa170', 'p-doritos', 'p-coca350', 'p-delvalle', 'p-sprite350', 'p-fanta350', 'p-coca1l', 'p-guarana350', 'p-guarana1l', 'p-cocazero350', 'p-cocazero1l', 'p-spritefresh', 'p-kapo', 'p-agua', 'p-aguagas', 'p-schweppes', 'p-h2o');
+UPDATE categories SET image_url = replace(image_url, '.svg', '.jpg')
+ WHERE image_url LIKE '/cat-%.svg';

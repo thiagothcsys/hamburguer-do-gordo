@@ -5,7 +5,7 @@
 // ninguém precisa colar SQL no Console do D1 (ele não aceita o
 // arquivo multi-statement inteiro: "No SQL statements detected").
 
-import { DDL_STATEMENTS, SEED_STATEMENTS } from "./schema.js";
+import { DDL_STATEMENTS, SEED_STATEMENTS, PHOTO_MIGRATION_STATEMENTS } from "./schema.js";
 
 // Cache por isolate: depois que o schema é garantido uma vez, as
 // próximas chamadas neste isolate nem consultam o banco para isso.
@@ -17,6 +17,9 @@ export function ensureSchema(db) {
       // 1) Tabelas e índices (idempotente) + tabela de controle do seed.
       await db.batch([
         ...DDL_STATEMENTS.map((sql) => db.prepare(sql)),
+        // Fotos: troca placeholders antigos /cat-*.svg pelas fotos reais
+        // (só onde ainda é placeholder; foto do admin fica intacta).
+        ...PHOTO_MIGRATION_STATEMENTS.map((sql) => db.prepare(sql)),
         db.prepare(
           "CREATE TABLE IF NOT EXISTS schema_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now')))"),
       ]);
