@@ -121,3 +121,51 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px
 }
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card img.ph{height:130px}}
 @media print{header.main,.topbar,.chat-fab,footer,.no-print{display:none!important}body{background:#fff;color:#000}.panel{border-color:#ccc}}
+
+/* ===== Desktop (≥901px): proporções equilibradas, sem letras/logo gigantes.
+   O layout mobile aprovado (≤900px) não é alterado por este bloco. ===== */
+@media(min-width:901px){
+  .wrap{max-width:1120px;padding:0 24px}
+  header.main{gap:16px;padding:10px 0}
+  .logo-img{height:72px}
+  .brand-text{font-size:20px}
+  nav.main{gap:18px;font-size:14px}
+  .icon-btn{width:42px;height:42px;font-size:18px}
+  .hero{grid-template-columns:1.05fr .95fr;gap:44px;padding:38px 0 28px}
+  .hero:before{background:radial-gradient(480px 260px at 76% 42%,rgba(255,179,0,.18),transparent 70%)}
+  .eyebrow{font-size:12px;letter-spacing:3px}
+  h1{font-size:clamp(42px,4.6vw,56px);line-height:1.04;margin:12px 0;max-width:620px;overflow-wrap:break-word}
+  h2{font-size:clamp(30px,3.2vw,40px);line-height:1.08}
+  .lead{font-size:17px;line-height:1.55;max-width:500px}
+  .hero-img{width:100%;max-width:430px;max-height:380px;justify-self:center}
+  .status-pill{font-size:13px;padding:7px 14px;margin:12px 0}
+  .seals{margin-top:14px}
+  section{padding:36px 0}
+  .filters{gap:8px;margin:18px 0}
+  .pill{padding:9px 16px;font-size:14px}
+  .grid{gap:16px}
+  .card img.ph{height:160px}
+  .card h3{font-size:17px}
+  .price{font-size:19px}
+  .banner{padding:32px}
+  .map-frame{height:320px}
+  footer{padding:32px 0 56px;margin-top:24px}
+  footer img{height:96px}
+  .tabs{margin:14px 0}
+  .panel{padding:16px}
+  .kpis{gap:12px;margin:14px 0}
+  .kpi{padding:14px}
+  .kpi b{font-size:24px}
+  /* telas de acesso (admin/motoboy/carregando): logo inline não estoura */
+  main.wrap.center>img,main.wrap.center>div>img{height:118px!important;width:auto}
+  .modal .box{max-width:500px}
+  .modal .box.wide{max-width:720px}
+  .chat-fab{padding:12px 18px;font-size:14px}
+}
+/* Telas bem largas: o conteúdo para de crescer, só ganha respiro lateral */
+@media(min-width:1440px){
+  .wrap{max-width:1180px}
+  .hero{gap:52px;padding:42px 0 30px}
+  .hero-img{max-width:450px;max-height:400px}
+  section{padding:38px 0}
+}
