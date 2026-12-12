@@ -253,3 +253,52 @@ test("banco já semeado na mão continua íntegro (sem re-seed)", async () => {
   assert.equal(r.data.products.length, 30);
   assert.equal(r.data.products.find((p) => p.id === "p-smash").price, 9.99);
 });
+
+test("fotos: placeholder antigo migra, foto customizada do admin fica", async () => {
+  __resetSchemaCacheForTests();
+  const seeded = makeDb(true);
+  // simula o banco já publicado: placeholders /cat-*.svg de volta
+  seeded.sqlite.exec("UPDATE products SET image_url = '/cat-smash.svg'");
+  seeded.sqlite.exec("UPDATE categories SET image_url = '/cat-bebidas.svg'");
+  // ...mas um produto já tem foto própria do admin
+  seeded.sqlite.exec("UPDATE products SET image_url = 'data:image/jpeg;base64,AAAA' WHERE id = 'p-homer'");
+  let r = await callOn({ DB: seeded.db }, "GET", "/api/storefront");
+  assert.equal(r.status, 200);
+  assert.equal(r.data.products.find((p) => p.id === "p-smash").image_url, "/produtos/p-smash.jpg");
+  assert.equal(r.data.products.find((p) => p.id === "p-coca350").image_url, "/produtos/p-coca350.jpg");
+  assert.equal(r.data.products.find((p) => p.id === "p-homer").image_url, "data:image/jpeg;base64,AAAA");
+  assert.ok(r.data.categories.every((c) => c.image_url.endsWith(".jpg")));
+  // rodar de novo (isolate novo) não reverte nem duplica
+  __resetSchemaCacheForTests();
+  r = await callOn({ DB: seeded.db }, "GET", "/api/storefront");
+  assert.equal(r.data.products.length, 31);
+  assert.equal(r.data.products.find((p) => p.id === "p-homer").image_url, "data:image/jpeg;base64,AAAA");
+  assert.ok(r.data.products.filter((p) => p.id !== "p-homer").every((p) => p.image_url.startsWith("/produtos/")));
+});
+
+test("hero: padrão antigo (logo) migra p/ hambúrguer, foto do admin fica", async () => {
+  // banco novo e vazio já nasce com o hambúrguer no hero
+  __resetSchemaCacheForTests();
+  const fresh = makeDb(false);
+  let r = await callOn({ DB: fresh.db }, "GET", "/api/storefront");
+  assert.equal(r.status, 200);
+  assert.equal(r.data.store.hero_image_url, "/hero-burger.jpg");
+  assert.equal(r.data.store.logo_url, "/logo.jpg");
+
+  // banco já publicado com a logo no hero: migra na primeira chamada
+  __resetSchemaCacheForTests();
+  const seeded = makeDb(true);
+  seeded.sqlite.exec("UPDATE store_settings SET hero_image_url = '/logo.jpg'");
+  r = await callOn({ DB: seeded.db }, "GET", "/api/storefront");
+  assert.equal(r.data.store.hero_image_url, "/hero-burger.jpg");
+  assert.equal(r.data.store.logo_url, "/logo.jpg");
+
+  // admin trocou a foto principal: migração não sobrescreve, nem rodando 2x
+  seeded.sqlite.exec("UPDATE store_settings SET hero_image_url = 'data:image/jpeg;base64,BBBB'");
+  __resetSchemaCacheForTests();
+  r = await callOn({ DB: seeded.db }, "GET", "/api/storefront");
+  assert.equal(r.data.store.hero_image_url, "data:image/jpeg;base64,BBBB");
+  __resetSchemaCacheForTests();
+  r = await callOn({ DB: seeded.db }, "GET", "/api/storefront");
+  assert.equal(r.data.store.hero_image_url, "data:image/jpeg;base64,BBBB");
+});

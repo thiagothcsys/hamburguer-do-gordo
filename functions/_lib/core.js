@@ -545,7 +545,7 @@ export async function handle(request, env) {
              agent_enabled = ?, agent_name = ?, agent_welcome = ?, updated_at = ? WHERE id = 1`)
           .bind(String(body.name || "Hambúrguer do Gordo"), String(body.address || ""),
             digits(body.whatsapp), String(body.maps_url || ""), String(body.logo_url || "/logo.jpg"),
-            String(body.hero_image_url || "/logo.jpg"),
+            String(body.hero_image_url || "/hero-burger.jpg"),
             String(body.open_time || "18:00").slice(0, 5), String(body.close_time || "22:00").slice(0, 5),
             ["auto", "open", "closed"].includes(body.open_mode) ? body.open_mode : "auto",
             cents(body.min_order), cents(body.delivery_fee), String(body.pix_key || ""),

@@ -218,7 +218,7 @@ export default function Home() {
               <span className="seal">Arcoverde — PE</span>
             </div>
           </div>
-          <img className="hero-img" src={store.hero_image_url || "/logo.jpg"} alt="Hambúrguer do Gordo" />
+          <img className="hero-img" src={store.hero_image_url || "/hero-burger.jpg"} alt="Hambúrguer do Gordo" />
         </section>
 
         <section>

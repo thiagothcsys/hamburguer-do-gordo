@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS store_settings (
   whatsapp TEXT NOT NULL DEFAULT '5587991666696',
   maps_url TEXT NOT NULL DEFAULT 'https://www.google.com/maps/search/?api=1&query=Hamb%C3%BArguer+do+Gordo+Av.+Jos%C3%A9+Bonif%C3%A1cio+326+Arcoverde+PE',
   logo_url TEXT NOT NULL DEFAULT '/logo.jpg',
-  hero_image_url TEXT NOT NULL DEFAULT '/logo.jpg',
+  hero_image_url TEXT NOT NULL DEFAULT '/hero-burger.jpg',
   open_time TEXT NOT NULL DEFAULT '18:00',
   close_time TEXT NOT NULL DEFAULT '22:00',
   open_mode TEXT NOT NULL DEFAULT 'auto' CHECK (open_mode IN ('auto','open','closed')),
@@ -177,3 +177,8 @@ UPDATE products SET image_url = '/produtos/' || id || '.jpg'
  WHERE image_url LIKE '/cat-%.svg' AND id IN ('p-smash', 'p-smash-bacon', 'p-smash-calabresa', 'p-smash-salada', 'p-smash20', 'p-smash-bacon20', 'p-smash20-calabresa', 'p-smash-salada20', 'p-bart', 'p-lisa', 'p-maggie', 'p-homer', 'p-burguer170', 'p-burguer-bacon170', 'p-burguer-calabresa170', 'p-doritos', 'p-coca350', 'p-delvalle', 'p-sprite350', 'p-fanta350', 'p-coca1l', 'p-guarana350', 'p-guarana1l', 'p-cocazero350', 'p-cocazero1l', 'p-spritefresh', 'p-kapo', 'p-agua', 'p-aguagas', 'p-schweppes', 'p-h2o');
 UPDATE categories SET image_url = replace(image_url, '.svg', '.jpg')
  WHERE image_url LIKE '/cat-%.svg';
+
+-- Hero: troca a logo grande do topo pelo hambúrguer, só onde ainda
+-- está o padrão antigo; foto trocada pelo admin não é sobrescrita.
+UPDATE store_settings SET hero_image_url = '/hero-burger.jpg'
+ WHERE hero_image_url = '/logo.jpg';
