@@ -52,6 +52,26 @@ export default function Home() {
     () => products.filter((p) => filter === "todos" || p.category_id === filter),
     [products, filter]
   );
+  // Cardápio agrupado por categoria: hambúrgueres primeiro, bebidas sempre por último.
+  const isDrinkCat = (c: Category) =>
+    c.id === "cat-bebidas" || /refrigerante|bebida/.test(norm(c.name));
+  const orderedCats = useMemo(
+    () => [...cats].sort((a, b) =>
+      Number(isDrinkCat(a)) - Number(isDrinkCat(b)) || (a.sort ?? 0) - (b.sort ?? 0)),
+    [cats]
+  );
+  const menuGroups = useMemo(() => {
+    const groups = orderedCats
+      .filter((c) => filter === "todos" || c.id === filter)
+      .map((c) => ({ cat: c, items: products.filter((p) => p.category_id === c.id) }))
+      .filter((g) => g.items.length > 0);
+    if (filter === "todos") {
+      const known = new Set(cats.map((c) => c.id));
+      const orphans = products.filter((p) => !known.has(p.category_id));
+      if (orphans.length) groups.push({ cat: { id: "outros", name: "Outros" } as Category, items: orphans });
+    }
+    return groups;
+  }, [orderedCats, cats, products, filter]);
   const subtotal = cart.reduce((a, i) => a + i.product.price * i.qty, 0);
   const fee = store && form.fulfillment === "delivery" ? store.delivery_fee : 0;
   const cartCount = cart.reduce((a, i) => a + i.qty, 0);
@@ -183,8 +203,12 @@ export default function Home() {
     s === "recebido" ? track?.created_at : s === "preparando" ? track?.confirmed_at
     : s === "saiu" ? track?.out_at : s === "entregue" ? track?.delivered_at : null;
   const featured = (() => {
-    const withBadge = products.filter((p) => p.available && p.badge);
-    return (withBadge.length >= 4 ? withBadge : products.filter((p) => p.available)).slice(0, 4);
+    // Destaques são de hambúrguer: bebida só entra se faltar item.
+    const drinkIds = new Set(cats.filter(isDrinkCat).map((c) => c.id));
+    const food = products.filter((p) => p.available && !drinkIds.has(p.category_id));
+    const withBadge = food.filter((p) => p.badge);
+    const picks = withBadge.length >= 4 ? withBadge : food;
+    return [...picks, ...products.filter((p) => p.available && drinkIds.has(p.category_id))].slice(0, 4);
   })();
   const openProduct = (p: Product) => { setSelected(p); setSelQty(1); setSelNote(""); };
   const goCategory = (id: string) => {
@@ -276,7 +300,7 @@ export default function Home() {
             </div>
           </div>
           <div className="cat-grid">
-            {cats.map((c) => (
+            {orderedCats.map((c) => (
               <button key={c.id} className="cat-card" onClick={() => goCategory(c.id)}>
                 <img src={c.image_url || "/logo.jpg"} alt={c.name} loading="lazy" />
                 <span className="featured-shade" />
@@ -300,31 +324,39 @@ export default function Home() {
           <p className="muted">Pedido mínimo {money(store.min_order)} · {store.delivery_fee > 0 ? `Entrega ${money(store.delivery_fee)}` : "Entrega grátis"}</p>
           <div className="filters">
             <button className={`pill ${filter === "todos" ? "active" : ""}`} onClick={() => setFilter("todos")}>Todos</button>
-            {cats.map((c) => (
+            {orderedCats.map((c) => (
               <button key={c.id} className={`pill ${filter === c.id ? "active" : ""}`} onClick={() => setFilter(c.id)}>{c.name}</button>
             ))}
           </div>
-          <div className="grid">
-            {visible.map((p) => (
-              <article className="card" key={p.id}>
-                <div className="img-wrap">
-                  <img className="ph" src={p.image_url || "/logo.jpg"} alt={p.name} loading="lazy" />
-                  {p.badge && <span className="prod-badge">{p.badge}</span>}
-                  {!p.available && <div className="soldout">Esgotado</div>}
-                </div>
-                <div className="body">
-                  <div className="cat"><span>{cats.find((c) => c.id === p.category_id)?.name}</span><b>★</b></div>
-                  <h3>{p.name}</h3>
-                  <p>{p.description}</p>
-                  <div className="price-row">
-                    <span className="price"><small>A partir de</small>{money(p.price)}</span>
-                    <button className="plus" disabled={!p.available} aria-label={`Adicionar ${p.name}`}
-                      onClick={() => openProduct(p)}>+</button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          {menuGroups.map(({ cat, items }) => (
+            <div className="menu-group" key={cat.id}>
+              <div className="menu-group-head">
+                <h3>{cat.name}</h3>
+                <span>{items.length} {items.length === 1 ? "item" : "itens"}</span>
+              </div>
+              <div className="grid">
+                {items.map((p) => (
+                  <article className="card" key={p.id}>
+                    <div className="img-wrap">
+                      <img className="ph" src={p.image_url || "/logo.jpg"} alt={p.name} loading="lazy" />
+                      {p.badge && <span className="prod-badge">{p.badge}</span>}
+                      {!p.available && <div className="soldout">Esgotado</div>}
+                    </div>
+                    <div className="body">
+                      <div className="cat"><span>{cat.name}</span><b>★</b></div>
+                      <h3>{p.name}</h3>
+                      <p>{p.description}</p>
+                      <div className="price-row">
+                        <span className="price"><small>A partir de</small>{money(p.price)}</span>
+                        <button className="plus" disabled={!p.available} aria-label={`Adicionar ${p.name}`}
+                          onClick={() => openProduct(p)}>+</button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
           {visible.length === 0 && <p className="muted center mt">Em breve por aqui. Esta categoria ainda não tem produtos.</p>}
         </section>
 
