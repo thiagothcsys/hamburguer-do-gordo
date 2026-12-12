@@ -219,7 +219,7 @@ export default function Home() {
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <div className="eyebrow">O sabor mora aqui</div>
-            <h1>Seu próximo <span className="amber">hambúrguer</span> favorito está <span className="amber">aqui!</span></h1>
+            <h1><span className="h1-line">Seu próximo</span><span className="h1-line amber">hambúrguer</span><span className="h1-line">favorito está <span className="amber">aqui!</span></span></h1>
             <p className="lead">Preparado com qualidade, sabor e aquele capricho que você merece.</p>
             <div className={`status-pill ${status.isOpen ? "open" : "closed"}`}>
               <span className="dot" /> {status.label}

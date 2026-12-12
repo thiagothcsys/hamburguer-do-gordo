@@ -171,15 +171,17 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px
 }
 
 /* ===== Home redesign (2026-12-12): hero foto cheia, destaques, categorias ===== */
-.hero{position:relative;background-size:cover;background-position:center right;padding:0;border-bottom:1px solid var(--border)}
+.hero{display:block;position:relative;background-size:cover;background-position:center right;padding:0;border-bottom:1px solid var(--border)}
 .hero:before{display:none}
-.hero-inner{display:grid;grid-template-columns:minmax(0,1.25fr) 320px;gap:36px;align-items:center;padding-top:56px;padding-bottom:56px;min-height:520px}
-.hero-copy h1{text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center;padding-top:56px;padding-bottom:56px;min-height:520px}
+.hero-copy{min-width:0}
+.hero-copy h1{text-shadow:0 2px 18px rgba(0,0,0,.65);overflow-wrap:normal;word-break:normal;letter-spacing:-.5px}
+.hero-copy h1 .h1-line{display:block;white-space:nowrap}
 .hero-copy .lead{color:#e8e8e8;text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
 .hero-ctas .btn.ghost{background:rgba(10,10,10,.55);backdrop-filter:blur(4px)}
 .hero .seal{background:rgba(10,10,10,.5)}
-.hero-card{background:rgba(16,16,16,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,179,0,.35);border-radius:20px;padding:22px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.hero-card{justify-self:end;width:100%;max-width:340px;background:rgba(16,16,16,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,179,0,.35);border-radius:20px;padding:22px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
 .hero-card-title{font-weight:900;text-transform:uppercase;letter-spacing:2px;font-size:13px;color:var(--amber);margin-bottom:12px}
 .hero-fact{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--border);font-size:15px}
 .hero-fact span{color:var(--muted)}
@@ -215,12 +217,13 @@ section.tight{padding:34px 0 6px}
 .card:hover{transform:translateY(-3px);border-color:rgba(255,179,0,.45)}
 @media(min-width:901px){
   .hero-inner{min-height:540px}
-  .hero-copy h1{font-size:clamp(46px,5vw,64px);max-width:640px}
+  .hero-copy h1{font-size:clamp(40px,4.8vw,60px);max-width:none}
 }
 @media(max-width:900px){
   .hero{background-position:center}
   .hero-inner{grid-template-columns:1fr;gap:22px;padding-top:38px;padding-bottom:38px;min-height:0}
-  .hero-card{max-width:440px}
+  .hero-copy h1{font-size:clamp(27px,7.9vw,42px)}
+  .hero-card{justify-self:start;max-width:440px}
   .featured-grid{grid-template-columns:repeat(2,1fr)}
   .cat-grid{grid-template-columns:repeat(2,1fr)}
   .cat-card:last-child{grid-column:span 2;aspect-ratio:8/3.2}
