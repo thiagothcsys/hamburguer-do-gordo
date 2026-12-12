@@ -182,6 +182,15 @@ export default function Home() {
   const stepTime = (s: string) =>
     s === "recebido" ? track?.created_at : s === "preparando" ? track?.confirmed_at
     : s === "saiu" ? track?.out_at : s === "entregue" ? track?.delivered_at : null;
+  const featured = (() => {
+    const withBadge = products.filter((p) => p.available && p.badge);
+    return (withBadge.length >= 4 ? withBadge : products.filter((p) => p.available)).slice(0, 4);
+  })();
+  const openProduct = (p: Product) => { setSelected(p); setSelQty(1); setSelNote(""); };
+  const goCategory = (id: string) => {
+    setFilter(id);
+    document.getElementById("cardapio")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <>
@@ -203,28 +212,86 @@ export default function Home() {
           <a className="btn" href="#cardapio">Fazer pedido</a>
         </header>
 
-        <section className="hero" id="inicio">
-          <div>
+      </div>
+
+      <section className="hero" id="inicio"
+        style={{ backgroundImage: `linear-gradient(90deg, rgba(10,10,10,.94) 0%, rgba(10,10,10,.82) 42%, rgba(10,10,10,.35) 72%, rgba(10,10,10,.55) 100%), url(${store.hero_image_url || "/hero-burger.jpg"})` }}>
+        <div className="wrap hero-inner">
+          <div className="hero-copy">
             <div className="eyebrow">O sabor mora aqui</div>
             <h1>Seu próximo <span className="amber">hambúrguer</span> favorito está <span className="amber">aqui!</span></h1>
             <p className="lead">Preparado com qualidade, sabor e aquele capricho que você merece.</p>
             <div className={`status-pill ${status.isOpen ? "open" : "closed"}`}>
               <span className="dot" /> {status.label}
             </div>
-            <div><a className="btn" href="#cardapio">Ver cardápio</a></div>
+            <div className="hero-ctas">
+              <a className="btn" href="#cardapio">Ver cardápio</a>
+              <a className="btn ghost" href="#acompanhar">Acompanhar pedido</a>
+            </div>
             <div className="seals">
               <span className="seal">Feito com muito sabor</span>
-              <span className="seal">★ ★ ★</span>
               <span className="seal">Arcoverde — PE</span>
             </div>
           </div>
-          <img className="hero-img" src={store.hero_image_url || "/hero-burger.jpg"} alt="Hambúrguer do Gordo" />
+          <aside className="hero-card">
+            <div className="hero-card-title">Hoje no Gordo</div>
+            <div className="hero-fact"><span>🕕 Horário</span><b>{store.open_time.slice(0, 5)} às {store.close_time.slice(0, 5)}</b></div>
+            <div className="hero-fact"><span>🧾 Pedido mínimo</span><b>{money(store.min_order)}</b></div>
+            <div className="hero-fact"><span>🛵 Entrega</span><b>{store.delivery_fee > 0 ? money(store.delivery_fee) : "Grátis"}</b></div>
+            <div className="hero-fact"><span>⏱️ Preparo + entrega</span><b>~{store.prep_minutes + store.delivery_minutes} min</b></div>
+            <a className="btn hero-card-btn" href="#cardapio">Fazer meu pedido</a>
+          </aside>
+        </div>
+      </section>
+
+      <div className="wrap">
+        <section className="tight">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">✦ Feito pra você</div>
+              <h2>Matou a fome? <span className="amber">Ainda não.</span></h2>
+            </div>
+            <p className="lead">Os queridinhos da casa, direto do cardápio. Toca num deles para montar seu pedido.</p>
+          </div>
+          <div className="featured-grid">
+            {featured.map((p) => (
+              <button key={p.id} className="featured-card" onClick={() => openProduct(p)}>
+                <img src={p.image_url || "/logo.jpg"} alt={p.name} loading="lazy" />
+                <span className="featured-shade" />
+                {p.badge && <span className="prod-badge">{p.badge}</span>}
+                <span className="featured-info">
+                  <b>{p.name}</b>
+                  <span className="featured-price">{money(p.price)} <i>+ adicionar</i></span>
+                </span>
+              </button>
+            ))}
+          </div>
         </section>
 
-        <section>
-          <div className="eyebrow">✦ Feito pra você</div>
-          <h2>Matou a fome? <span className="amber">Ainda não.</span></h2>
-          <p className="lead">Hambúrguer de respeito é por aqui. Escolha seu favorito e prepare-se para uma experiência cheia de sabor.</p>
+        <section className="tight">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">✦ Por onde começar</div>
+              <h2>Escolha sua <span className="amber">categoria.</span></h2>
+            </div>
+          </div>
+          <div className="cat-grid">
+            {cats.map((c) => (
+              <button key={c.id} className="cat-card" onClick={() => goCategory(c.id)}>
+                <img src={c.image_url || "/logo.jpg"} alt={c.name} loading="lazy" />
+                <span className="featured-shade" />
+                <span className="cat-info">
+                  <b>{c.name}</b>
+                  <small>{products.filter((p) => p.category_id === c.id).length} itens →</small>
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="how-grid">
+            <div className="how-card"><span className="how-num">1</span><div><b>Escolha no cardápio</b><p>Monte sua sacola com seus favoritos.</p></div></div>
+            <div className="how-card"><span className="how-num">2</span><div><b>Finalize pelo site</b><p>Entrega ou retirada, Pix, dinheiro ou cartão.</p></div></div>
+            <div className="how-card"><span className="how-num">3</span><div><b>Acompanhe ao vivo</b><p>Receba o código e siga cada etapa do pedido.</p></div></div>
+          </div>
         </section>
 
         <section id="cardapio">
@@ -252,7 +319,7 @@ export default function Home() {
                   <div className="price-row">
                     <span className="price"><small>A partir de</small>{money(p.price)}</span>
                     <button className="plus" disabled={!p.available} aria-label={`Adicionar ${p.name}`}
-                      onClick={() => { setSelected(p); setSelQty(1); setSelNote(""); }}>+</button>
+                      onClick={() => openProduct(p)}>+</button>
                   </div>
                 </div>
               </article>
@@ -270,7 +337,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="acompanhar">
+        <div className="duo">
+        <section id="acompanhar" className="duo-col">
           <div className="eyebrow">✦ Seu pedido</div>
           <h2>Acompanhe <span className="amber">cada etapa.</span></h2>
           <div className="panel" style={{ maxWidth: 640 }}>
@@ -321,7 +389,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="onde-estamos">
+        <section id="onde-estamos" className="duo-col">
           <div className="eyebrow">✦ Onde estamos</div>
           <h2>Vem <span className="amber">buscar o seu.</span></h2>
           <p className="lead">{store.address}</p>
@@ -332,6 +400,7 @@ export default function Home() {
           </div>
           <p className="mt"><a className="btn" href={store.maps_url} target="_blank" rel="noreferrer">📍 Como chegar no Google Maps</a></p>
         </section>
+        </div>
       </div>
 
       <footer>
